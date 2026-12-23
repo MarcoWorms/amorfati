@@ -1,0 +1,27 @@
+{
+  "name": "amorfati",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Amor Fati — Local multilingual neural doomposting filter & visual Doom % meter for X. We want Yes-Sayers on the timeline.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "models:install": "node scripts/install-models.mjs",
+    "models:download": "node scripts/download-models.mjs",
+    "build:web": "npm --workspace @amorfati/web run build",
+    "build:extension": "npm --workspace @amorfati/extension run build",
+    "build": "npm run icons && npm run build:web && npm run build:extension",
+    "dev": "npm --workspace @amorfati/web run dev",
+    "test": "node scripts/verify-parity.mjs",
+    "deploy:ghpages": "node scripts/deploy-gh-pages.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "onnxruntime-node": "^1.21.0"
+  }
+}

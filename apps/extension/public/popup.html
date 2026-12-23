@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amor Fati</title>
+    <link rel="stylesheet" href="popup/popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="sun-mark" aria-hidden="true">☀</div>
+          <div>
+            <h1>AMOR FATI</h1>
+            <p class="tagline">We want Yes-Sayers on the timeline</p>
+          </div>
+        </div>
+        <div id="engine-pill" class="engine-pill loading">
+          <span class="dot"></span>
+          <span id="engine-label">Loading ONNX…</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="section-label">Timeline Mode</div>
+        <div class="mode-grid" role="radiogroup" aria-label="Timeline Mode">
+          <button type="button" class="mode-btn" data-mode="highlight">
+            <span class="mode-title">Doom %</span>
+            <span class="mode-sub">Color Highlight</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="collapse">
+            <span class="mode-title">Shield</span>
+            <span class="mode-sub">Collapse + Peek</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="vanish">
+            <span class="mode-title">Vanish</span>
+            <span class="mode-sub">Hide Completely</span>
+          </button>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-header">
+            <span>Doom Threshold (Red / Hide)</span>
+            <strong id="threshold-val">65%</strong>
+          </div>
+          <input id="threshold-slider" type="range" min="35" max="90" step="1" value="65" />
+          <div class="band-legend">
+            <span class="leg-green">0–34% Clear / Yes-Sayer</span>
+            <span class="leg-yellow">35–<span id="yellow-max">64</span>% Mild</span>
+            <span class="leg-red"><span id="red-min">65</span>%+ Doom</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card toggles-card">
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Highlight Cards (Green / Yellow / Red)</div>
+            <div class="toggle-sub">Tint each post according to its Doom %</div>
+          </div>
+          <input id="opt-highlight" type="checkbox" checked />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Spotlight Yes-Sayers ✦</div>
+            <div class="toggle-sub">Gold-emerald badge for high-agency builders</div>
+          </div>
+          <input id="opt-yessayers" type="checkbox" checked />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Vivid Highlight Contrast</div>
+            <div class="toggle-sub">Stronger green / yellow / red card tinting</div>
+          </div>
+          <input id="opt-vivid" type="checkbox" />
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">Floating Mode Pill on X</div>
+            <div class="toggle-sub">Quick-switch modes directly on x.com</div>
+          </div>
+          <input id="opt-hud" type="checkbox" checked />
+        </label>
+      </section>
+
+      <section class="card stats-card">
+        <div class="stats-head">
+          <span class="section-label">Live X Session</span>
+          <button id="reset-stats" type="button" class="link-btn">Reset</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <div id="stat-scanned" class="stat-val">0</div>
+            <div class="stat-lbl">Scanned</div>
+          </div>
+          <div class="stat">
+            <div id="stat-avg" class="stat-val">0%</div>
+            <div class="stat-lbl">Avg Doom</div>
+          </div>
+          <div class="stat green">
+            <div id="stat-yessayers" class="stat-val">0</div>
+            <div class="stat-lbl">Yes-Sayers</div>
+          </div>
+          <div class="stat red">
+            <div id="stat-red" class="stat-val">0</div>
+            <div class="stat-lbl">Doomposts</div>
+          </div>
+        </div>
+        <div class="dist-bar" aria-label="Green Yellow Red distribution">
+          <div id="bar-green" class="dist-seg green" style="width: 34%"></div>
+          <div id="bar-yellow" class="dist-seg yellow" style="width: 33%"></div>
+          <div id="bar-red" class="dist-seg red" style="width: 33%"></div>
+        </div>
+      </section>
+
+      <section class="card tester-card">
+        <div class="section-label">Test Local Model (Any Language)</div>
+        <textarea id="test-input" rows="2" placeholder="Paste or type a post in EN, PT, ES, JA, FR, DE, AR, HI…"></textarea>
+        <div class="tester-actions">
+          <button id="test-btn" type="button" class="primary-btn">Score Locally</button>
+          <span id="test-latency" class="latency-hint">100% offline · 0 bytes sent</span>
+        </div>
+        <div id="test-result" class="test-result hidden"></div>
+      </section>
+
+      <footer class="footer">
+        <a href="https://worms.io/amorfati/" target="_blank" rel="noreferrer">worms.io/amorfati</a>
+        <span>·</span>
+        <a href="https://github.com/MarcoWorms/amorfati" target="_blank" rel="noreferrer">Open Source</a>
+        <span>·</span>
+        <span>Apache-2.0</span>
+      </footer>
+    </div>
+    <script type="module" src="popup/popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,436 @@
+/* Amor Fati — Adaptive Visual Doom % & Highlight Styling for X (Lights Out / Dim / Light) */
+
+:root {
+  --af-green: #22c55e;
+  --af-green-soft: rgba(34, 197, 94, 0.08);
+  --af-green-vivid: rgba(34, 197, 94, 0.16);
+  --af-green-border: rgba(34, 197, 94, 0.55);
+
+  --af-gold: #eab308;
+  --af-yellow: #f59e0b;
+  --af-yellow-soft: rgba(245, 158, 11, 0.09);
+  --af-yellow-vivid: rgba(245, 158, 11, 0.18);
+  --af-yellow-border: rgba(245, 158, 11, 0.65);
+
+  --af-red: #ef4444;
+  --af-red-soft: rgba(239, 68, 68, 0.11);
+  --af-red-vivid: rgba(239, 68, 68, 0.22);
+  --af-red-border: rgba(239, 68, 68, 0.8);
+
+  --af-surface: rgba(18, 20, 24, 0.94);
+  --af-surface-border: rgba(255, 255, 255, 0.12);
+  --af-text: #f3f4f6;
+  --af-muted: #9ca3af;
+}
+
+:root[data-af-theme="light"] {
+  --af-green-soft: rgba(22, 163, 74, 0.07);
+  --af-green-vivid: rgba(22, 163, 74, 0.15);
+  --af-yellow-soft: rgba(217, 119, 6, 0.08);
+  --af-yellow-vivid: rgba(217, 119, 6, 0.17);
+  --af-red-soft: rgba(220, 38, 38, 0.09);
+  --af-red-vivid: rgba(220, 38, 38, 0.19);
+  --af-surface: rgba(255, 255, 255, 0.97);
+  --af-surface-border: rgba(15, 23, 42, 0.12);
+  --af-text: #0f172a;
+  --af-muted: #475569;
+}
+
+/* ==================== POST CARD COLOR HIGHLIGHTS ==================== */
+
+article[data-testid="tweet"].af-card {
+  position: relative;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  border-left: 4px solid transparent !important;
+}
+
+article[data-testid="tweet"].af-card-green {
+  background-color: var(--af-green-soft) !important;
+  border-left-color: var(--af-green-border) !important;
+}
+
+article[data-testid="tweet"].af-card-yessayer {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.12) 0%, rgba(234, 179, 8, 0.07) 55%, transparent 100%) !important;
+  border-left-color: var(--af-gold) !important;
+  box-shadow: inset 2px 0 18px rgba(234, 179, 8, 0.12);
+}
+
+article[data-testid="tweet"].af-card-yellow {
+  background-color: var(--af-yellow-soft) !important;
+  border-left-color: var(--af-yellow-border) !important;
+}
+
+article[data-testid="tweet"].af-card-red {
+  background-color: var(--af-red-soft) !important;
+  border-left-color: var(--af-red-border) !important;
+  box-shadow: inset 3px 0 22px rgba(239, 68, 68, 0.14);
+}
+
+/* Vivid contrast mode */
+:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-green {
+  background-color: var(--af-green-vivid) !important;
+}
+:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-yellow {
+  background-color: var(--af-yellow-vivid) !important;
+}
+:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-red {
+  background-color: var(--af-red-vivid) !important;
+}
+
+/* ==================== HIDE / COLLAPSE MODES ==================== */
+
+article[data-testid="tweet"].af-vanished {
+  display: none !important;
+}
+
+article[data-testid="tweet"].af-collapsed {
+  padding: 6px 14px !important;
+  border-left: 3px solid rgba(239, 68, 68, 0.45) !important;
+  background: rgba(239, 68, 68, 0.04) !important;
+}
+
+.af-shield-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--af-surface);
+  border: 1px solid var(--af-surface-border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  color: var(--af-muted);
+}
+
+.af-shield-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-shield-sun {
+  color: var(--af-gold);
+  font-size: 14px;
+}
+
+.af-shield-copy strong {
+  color: var(--af-text);
+  font-weight: 700;
+}
+
+.af-shield-pct {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.af-shield-driver {
+  opacity: 0.8;
+}
+
+.af-shield-peek {
+  appearance: none;
+  border: 1px solid var(--af-surface-border);
+  background: transparent;
+  color: var(--af-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.af-shield-peek:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--af-gold);
+}
+
+/* ==================== VISUAL DOOM % RIBBON & GAUGE ==================== */
+
+.af-ribbon-wrap {
+  margin: 4px 0 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.af-ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.af-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.af-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.af-pill-green {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.42);
+  color: #4ade80;
+}
+:root[data-af-theme="light"] .af-pill-green {
+  color: #15803d;
+}
+
+.af-pill-yessayer {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.22), rgba(234, 179, 8, 0.24));
+  border-color: rgba(234, 179, 8, 0.65);
+  color: #fde047;
+  box-shadow: 0 0 12px rgba(234, 179, 8, 0.18);
+}
+:root[data-af-theme="light"] .af-pill-yessayer {
+  color: #a16207;
+}
+
+.af-pill-yellow {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+:root[data-af-theme="light"] .af-pill-yellow {
+  color: #b45309;
+}
+
+.af-pill-red {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fca5a5;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
+}
+:root[data-af-theme="light"] .af-pill-red {
+  color: #b91c1c;
+}
+
+.af-pill-sep {
+  opacity: 0.45;
+}
+
+.af-gauge {
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.af-gauge-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.25);
+  stroke-width: 2.4;
+}
+.af-gauge-fill {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.af-stroke-green { stroke: #22c55e; }
+.af-stroke-yessayer { stroke: #eab308; }
+.af-stroke-yellow { stroke: #f59e0b; }
+.af-stroke-red { stroke: #ef4444; }
+
+.af-meter-bar {
+  flex: 1;
+  min-width: 44px;
+  max-width: 96px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.af-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.af-fill-green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+.af-fill-yessayer { background: linear-gradient(90deg, #22c55e, #eab308); }
+.af-fill-yellow { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.af-fill-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+.af-mini-action {
+  appearance: none;
+  border: 1px solid var(--af-surface-border);
+  background: transparent;
+  color: var(--af-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.af-mini-action:hover {
+  color: var(--af-text);
+  border-color: var(--af-red);
+}
+
+/* ==================== BREAKDOWN POPOVER ==================== */
+
+.af-popover {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--af-surface);
+  border: 1px solid var(--af-surface-border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: 340px;
+}
+
+.af-popover.af-hidden {
+  display: none;
+}
+
+.af-popover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.af-popover-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--af-text);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.af-popover-meta {
+  font-size: 10.5px;
+  color: var(--af-muted);
+}
+
+.af-sig-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.af-sig-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.af-sig-label {
+  color: var(--af-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.af-sig-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.af-sig-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.af-bar-doom {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.af-bar-affirm {
+  background: linear-gradient(90deg, #22c55e, #eab308);
+}
+
+.af-sig-pct {
+  text-align: right;
+  font-weight: 700;
+  color: var(--af-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== FLOATING MODE HUD ON X ==================== */
+
+.af-hud {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99999;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--af-surface);
+  border: 1px solid var(--af-surface-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-width: 196px;
+}
+
+.af-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.af-hud-brand {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--af-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.af-hud-sun {
+  color: var(--af-gold);
+}
+
+.af-hud-avg {
+  font-size: 10.5px;
+  color: var(--af-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.af-hud-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: rgba(148, 163, 184, 0.12);
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.af-hud-modes button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--af-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.af-hud-modes button.active {
+  background: var(--af-gold);
+  color: #0b0d11;
+}

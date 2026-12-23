@@ -1,0 +1,16 @@
+{
+  "name": "@amorfati/core",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./taxonomy": "./src/taxonomy.js",
+    "./tokenizer": "./src/tokenizer.js",
+    "./normalize": "./src/normalize.js",
+    "./runtime": "./src/runtime.js"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.21.0"
+  }
+}

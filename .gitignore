@@ -1,0 +1,17 @@
+node_modules/
+dist/
+apps/web/dist/
+apps/extension/dist/
+apps/extension/amorfati-chrome-extension.zip
+training/checkpoints/
+training/data/
+training/exported_models/
+apps/web/public/models/
+apps/web/public/ort/
+apps/extension/public/models/
+apps/extension/public/ort/
+.DS_Store
+*.pyc
+__pycache__/
+.venv/
+*.log
