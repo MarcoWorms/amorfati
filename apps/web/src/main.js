@@ -32,9 +32,15 @@ const els = {
   teleLat: document.getElementById("tele-latency"),
 };
 
+const baseHref = window.location.href.endsWith("/")
+  ? window.location.href
+  : window.location.pathname.endsWith(".html")
+    ? window.location.href
+    : `${window.location.origin}${window.location.pathname}/`;
+
 const engine = new AmorFatiEngine({
-  modelsBaseUrl: "./models/",
-  wasmPaths: "./ort/",
+  modelsBaseUrl: new URL("models/", baseHref).href,
+  wasmPaths: new URL("ort/", baseHref).href,
   cacheHooks: idbCacheHooks,
   onProgress: (info) => {
     if (info.phase === "manifest") {
@@ -364,6 +370,14 @@ async function init() {
   });
 
   renderFeed();
+
+  // Populate verified benchmarks immediately from manifest.json while ONNX weights stream
+  fetch(new URL("models/manifest.json", baseHref).href)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((m) => {
+      if (m) populateBenchmarks(m);
+    })
+    .catch(() => {});
 
   try {
     await engine.init();
