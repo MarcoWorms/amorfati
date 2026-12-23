@@ -38,55 +38,58 @@
 
 /* ==================== POST CARD COLOR HIGHLIGHTS ==================== */
 
-article[data-testid="tweet"].af-card {
+article.af-card {
   position: relative;
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
   border-left: 4px solid transparent !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
 }
 
-article[data-testid="tweet"].af-card-green {
+article.af-card-green {
   background-color: var(--af-green-soft) !important;
   border-left-color: var(--af-green-border) !important;
 }
 
-article[data-testid="tweet"].af-card-yessayer {
-  background: linear-gradient(90deg, rgba(34, 197, 94, 0.12) 0%, rgba(234, 179, 8, 0.07) 55%, transparent 100%) !important;
+article.af-card-yessayer {
+  background: linear-gradient(90deg, rgba(34, 197, 94, 0.13) 0%, rgba(234, 179, 8, 0.08) 58%, transparent 100%) !important;
   border-left-color: var(--af-gold) !important;
-  box-shadow: inset 2px 0 18px rgba(234, 179, 8, 0.12);
+  box-shadow: inset 2px 0 18px rgba(234, 179, 8, 0.14);
 }
 
-article[data-testid="tweet"].af-card-yellow {
+article.af-card-yellow {
   background-color: var(--af-yellow-soft) !important;
   border-left-color: var(--af-yellow-border) !important;
 }
 
-article[data-testid="tweet"].af-card-red {
+article.af-card-red {
   background-color: var(--af-red-soft) !important;
   border-left-color: var(--af-red-border) !important;
-  box-shadow: inset 3px 0 22px rgba(239, 68, 68, 0.14);
+  box-shadow: inset 3px 0 22px rgba(239, 68, 68, 0.16);
 }
 
 /* Vivid contrast mode */
-:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-green {
+:root[data-af-vivid="1"] article.af-card-green {
   background-color: var(--af-green-vivid) !important;
 }
-:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-yellow {
+:root[data-af-vivid="1"] article.af-card-yellow {
   background-color: var(--af-yellow-vivid) !important;
 }
-:root[data-af-vivid="1"] article[data-testid="tweet"].af-card-red {
+:root[data-af-vivid="1"] article.af-card-red {
   background-color: var(--af-red-vivid) !important;
 }
 
 /* ==================== HIDE / COLLAPSE MODES ==================== */
 
-article[data-testid="tweet"].af-vanished {
+article.af-vanished {
   display: none !important;
 }
 
-article[data-testid="tweet"].af-collapsed {
-  padding: 6px 14px !important;
+article.af-collapsed {
+  padding: 6px 12px !important;
   border-left: 3px solid rgba(239, 68, 68, 0.45) !important;
   background: rgba(239, 68, 68, 0.04) !important;
+  border-radius: 10px !important;
 }
 
 .af-shield-bar {
@@ -149,6 +152,8 @@ article[data-testid="tweet"].af-collapsed {
 /* ==================== VISUAL DOOM % RIBBON & GAUGE ==================== */
 
 .af-ribbon-wrap {
+  display: block;
+  width: 100%;
   margin: 4px 0 6px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }

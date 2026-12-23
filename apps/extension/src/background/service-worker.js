@@ -53,7 +53,22 @@ async function ensureOffscreenDocument() {
 
 async function sendToOffscreen(payload) {
   await ensureOffscreenDocument();
-  return chrome.runtime.sendMessage({ ...payload, target: "offscreen" });
+  let lastErr = null;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    try {
+      return await chrome.runtime.sendMessage({ ...payload, target: "offscreen" });
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err?.message || err);
+      if (msg.includes("Receiving end does not exist") || msg.includes("message port closed")) {
+        await new Promise((r) => setTimeout(r, 150 * (attempt + 1)));
+        await ensureOffscreenDocument();
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr || new Error("Offscreen ONNX host did not respond");
 }
 
 function updateBadge() {

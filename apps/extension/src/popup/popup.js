@@ -1,4 +1,4 @@
-import { SIGNAL_IDS, SIGNAL_META } from "@amorfati/core";
+import { SIGNAL_IDS, SIGNAL_META } from "@amorfati/core/taxonomy";
 
 const DEFAULT_SETTINGS = {
   mode: "highlight",
